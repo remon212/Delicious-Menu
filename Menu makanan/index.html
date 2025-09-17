@@ -1,0 +1,334 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Makanan Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-btn.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-utensils text-blue-600 text-2xl mr-2"></i>
+                <h1 class="text-xl font-bold text-gray-800">Delicious Menu</h1>
+            </div>
+            <div class="hidden md:block">
+                <nav class="flex space-x-6">
+                    <a href="#beranda" class="text-gray-600 hover:text-blue-600 nav-link">Beranda</a>
+                    <a href="#menu" class="text-gray-600 hover:text-blue-600 nav-link">Menu</a>
+                    <a href="#tentang-kami" class="text-gray-600 hover:text-blue-600 nav-link">Tentang Kami</a>
+                    <a href="#kontak" class="text-gray-600 hover:text-blue-600 nav-link">Kontak</a>
+                </nav>
+            </div>
+            <div class="md:hidden">
+                <button class="text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+   
+    <section id="beranda" class="py-16 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Selamat Datang di Delicious Menu</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+                Nikmati koleksi menu makanan lezat dengan harga terjangkau dan pelayanan prima.
+            </p>
+            <button class="bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition duration-300">
+                Pesan Sekarang
+            </button>
+        </div>
+    </section>
+
+
+    <section class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <div class="relative max-w-md mx-auto md:max-w-lg lg:max-w-xl">
+                <input type="text" 
+                       placeholder="Cari menu..." 
+                       class="w-full px-4 py-3 pl-12 rounded-full border border-gray-300 focus:border-blue-500 search-input"
+                       id="searchInput">
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <h2 class="text-lg font-semibold text-gray-700 mb-4">Kategori:</h2>
+            <div class="flex flex-wrap gap-2" id="categories">
+                <button class="category-btn active px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium hover:bg-blue-100">
+                    Semua
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium hover:bg-blue-100">
+                    Sarapan
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium hover:bg-blue-100">
+                    Makan Siang
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium hover:bg-blue-100">
+                    Makan Malam
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium hover:bg-blue-100">
+                    Cemilan
+                </button>
+                <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium hover:bg-blue-100">
+                    Minuman
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="container mx-auto px-4 pb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="menuGrid">
+       
+        </div>
+    </section>
+
+
+    <section id="tentang-kami" class="container mx-auto px-4 py-16">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Tentang Kami</h2>
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Delicious Menu adalah restoran yang menyajikan hidangan lezat dengan bahan-bahan segar dan berkualitas tinggi. 
+                    Didirikan pada tahun 2020, kami berkomitmen untuk memberikan pengalaman kuliner yang memuaskan bagi setiap pelanggan.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Dengan menu yang beragam mulai dari sarapan pagi hingga makan malam, kami siap memenuhi selera Anda sehari-hari. 
+                    Setiap hidangan disiapkan oleh koki profesional dengan pengalaman bertahun-tahun dalam industri kuliner.
+                </p>
+                <div class="flex justify-center mt-8">
+                    <div class="text-center mx-4">
+                        <i class="fas fa-award text-blue-600 text-3xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-800">Kualitas Terjamin</h3>
+                        <p class="text-sm text-gray-600">Bahan-bahan segar dan berkualitas</p>
+                    </div>
+                    <div class="text-center mx-4">
+                        <i class="fas fa-users text-blue-600 text-3xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-800">Tim Profesional</h3>
+                        <p class="text-sm text-gray-600">Karyawan yang ramah dan kompeten</p>
+                    </div>
+                    <div class="text-center mx-4">
+                        <i class="fas fa-map-marker-alt text-blue-600 text-3xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-800">Lokasi Strategis</h3>
+                        <p class="text-sm text-gray-600">Terletak di pusat kota</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="container mx-auto px-4 py-16">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Kontak Kami</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Informasi Kontak</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-blue-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Alamat</h4>
+                                <p class="text-gray-600">Jalan Raya No. 123, Kota Jakarta</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-blue-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Telepon</h4>
+                                <p class="text-gray-600">(021) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-blue-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Email</h4>
+                                <p class="text-gray-600">info@deliciousmenu.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-blue-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Jam Buka</h4>
+                                <p class="text-gray-600">Senin - Sabtu: 07:00 - 22:00<br>Sunday: Tutup</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Kirim Pesan</h3>
+                    <form>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Nama</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Subjek</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Pesan</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p>&copy; 2024 Delicious Menu. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        const menuItems = [
+            { id: 1, name: "Nasi Goreng Spesial", price: 35000, category: "Makan Siang", image: "https://tse1.mm.bing.net/th/id/OIP.b881ovKeRrqYdJ8vkCdqBgAAAA?pid=Api&P=0&h=180", description: "Nasi goreng dengan bumbu khas Indonesia." },
+            { id: 2, name: "Ayam Bakar Madu", price: 42000, category: "Makan Malam", image: "https://tse2.mm.bing.net/th/id/OIP.bXCPna9Oj_pjNIFmy3FQrwHaEK?pid=Api&P=0&h=180", description: "Ayam bakar dengan saus madu yang manis." },
+            { id: 3, name: "Es Teh Manis", price: 8000, category: "Minuman", image: "https://tse4.mm.bing.net/th/id/OIP.zR6DAh7HvtIz_5j25-JnkQAAAA?pid=Api&P=0&h=180", description: "Minuman segar dengan teh hitam dan gula." },
+            { id: 4, name: "Roti Bakar Keju", price: 15000, category: "Sarapan", image: "https://s2.bukalapak.com/uploads/content_attachment/7bc16140a62ae17b54a9acb5/original/resep_roti_bakar_1.jpg", description: "Roti tawar panggang dengan keju leleh." },
+            { id: 5, name: "Mie Ayam", price: 28000, category: "Makan Siang", image: "https://tse2.mm.bing.net/th/id/OIP.QyhX6CAM2hIj3OOj_ugBpgHaHa?pid=Api&P=0&h=180", description: "Mie kuning dengan topping ayam dan sayuran." },
+            { id: 6, name: "Bubur Ayam", price: 22000, category: "Sarapan", image: "https://tse4.mm.bing.net/th/id/OIP.b5whC6a6Fkeu6ZFdLoFhmgHaGW?pid=Api&P=0&h=180", description: "Bubur nasi dengan potongan ayam dan sayuran." },
+            { id: 7, name: "Sate Ayam", price: 38000, category: "Makan Malam", image: "https://tse2.mm.bing.net/th/id/OIP.zQXj9FTybXIyxZvRs8OsYQHaE7?pid=Api&P=0&h=180", description: "Sate ayam dengan bumbu kacang khas." },
+            { id: 8, name: "Jus Jeruk", price: 12000, category: "Minuman", image: "https://tse4.mm.bing.net/th/id/OIP.aAteiBhDEljb0-fOM9tswwHaEK?pid=Api&P=0&h=180", description: "Jus jeruk segar tanpa gula tambahan." },
+            { id: 9, name: "Pancake Sirup", price: 25000, category: "Sarapan", image: "https://tse2.mm.bing.net/th/id/OIP.jNW2g4w1zsncbFZNlX-rUwHaHa?pid=Api&P=0&h=180", description: "Pancake empuk dengan sirup maple." },
+            { id: 10, name: "Ramen Telur", price: 45000, category: "Makan Siang", image: "https://tse2.mm.bing.net/th/id/OIP.ND_S4J6G1OtLWQCkHedNiwHaEo?pid=Api&P=0&h=180", description: "Ramen Jepang dengan telur rebus." },
+            { id: 11, name: "Pizza Margherita", price: 55000, category: "Makan Malam", image: "https://tse1.mm.bing.net/th/id/OIP.r6QNsFDrNL6nrOMhstm88gHaEO?pid=Api&P=0&h=180", description: "Pizza klasik dengan saus tomat dan mozzarella." },
+            { id: 12, name: "Es Kopi Susu", price: 15000, category: "Minuman", image: "https://tse4.mm.bing.net/th/id/OIP.quHmJKfYunTKwuFsLbM3QQHaJ4?pid=Api&P=0&h=180", description: "Kopi dingin dengan susu segar." },
+            { id: 13, name: "Omelet Sayuran", price: 18000, category: "Sarapan", image: "https://tse3.mm.bing.net/th/id/OIP.EWVHXocdz_8bG8qpjG1C3wHaE6?pid=Api&P=0&h=180", description: "Telur dadar dengan berbagai sayuran." },
+            { id: 14, name: "Burger Daging", price: 48000, category: "Makan Siang", image: "https://tse1.mm.bing.net/th/id/OIP.2CjnTODHxDccMaFdgjC8nQHaEK?pid=Api&P=0&h=180", description: "Burger daging sapi dengan sayuran segar." },
+            { id: 15, name: "Steak Sapi", price: 65000, category: "Makan Malam", image: "https://tse4.mm.bing.net/th/id/OIP.7SHTaYVx_7Gnikex5-6B0QHaE8?pid=Api&P=0&h=180", description: "Daging sapi panggang dengan saus balsamic." },
+            { id: 16, name: "Smoothie Buah", price: 20000, category: "Minuman", image: "https://tse4.mm.bing.net/th/id/OIP.kHHqBmyDicbOAheg6njjtQHaHa?pid=Api&P=0&h=180", description: "Smoothie campuran buah-buahan segar." },
+            { id: 17, name: "Nasi Uduk", price: 32000, category: "Sarapan", image: "https://tse1.mm.bing.net/th/id/OIP.bbPHo8ll0ir0l9om2hLfsgHaE7?pid=Api&P=0&h=180", description: "Nasi uduk dengan lauk-pauk khas Betawi." },
+            { id: 18, name: "Gado-Gado", price: 28000, category: "Makan Siang", image: "https://tse3.mm.bing.net/th/id/OIP.RPrSouXsCn5OKvfysoZQ_VQHaD0?pid=Api&P=0&h=180", description: "Salad sayuran dengan bumbu kacang." },
+            { id: 19, name: "Rawon Setan", price: 52000, category: "Makan Malam", image: "https://tse1.mm.bing.net/th/id/OIP.3NU7eYO5v3VhaiiYboKdgQHaE8?pid=Api&P=0&h=180", description: "Rawon daging dengan kuah hitam khas Surabaya." },
+            { id: 20, name: "Es Kelapa Muda", price: 10000, category: "Minuman", image: "https://tse1.mm.bing.net/th/id/OIP.pxKdjYcNkP-xdk8DRsj69wHaFj?pid=Api&P=0&h=180", description: "Kelapa muda segar dengan es batu." },
+            { id: 21, name: "Martabak Manis", price: 30000, category: "Cemilan", image: "https://tse2.mm.bing.net/th/id/OIP.erakqmaSl98Uog1VXPZXcAHaFj?pid=Api&P=0&h=180", description: "Martabak manis dengan isian coklat dan keju." },
+            { id: 22, name: "Tempe Bacem", price: 15000, category: "Makan Siang", image: "https://tse1.mm.bing.net/th/id/OIP.80orhGf7QY9j4uOUeFd_SgHaEm?pid=Api&P=0&h=180", description: "Tempe bacem dengan bumbu pedas manis." },
+            { id: 23, name: "Ikan Bakar", price: 48000, category: "Makan Malam", image: "https://blog.tokowahab.com/wp-content/uploads/2021/04/Resep-Ikan-Bakar-Gurame-di-Blog.tokowahab-1.png", description: "Ikan nila bakar dengan sambal matah." },
+            { id: 24, name: "Teh Hijau", price: 10000, category: "Minuman", image: "https://res.cloudinary.com/dk0z4ums3/image/upload/v1617593508/attached_image/memetik-manfaat-teh-hijau-untuk-kesehatan.jpg", description: "Teh hijau segar tanpa gula tambahan." },
+            { id: 25, name: "Roti Canai", price: 18000, category: "Sarapan", image: "https://tse3.mm.bing.net/th/id/OIP._mNsRnGN5ngwTaEfi1sQegHaEK?pid=Api&P=0&h=180", description: "Roti canai Malaysia dengan kari dal." },
+            { id: 26, name: "Cap Cay", price: 35000, category: "Makan Siang", image: "https://tse2.mm.bing.net/th/id/OIP.AIs0176lBqkfEmraSD1KbgHaD0?pid=Api&P=0&h=180", description: "Campuran sayuran tumis dengan saus tiram." },
+            { id: 27, name: "Soto Ayam", price: 28000, category: "Makan Malam", image: "https://tse1.mm.bing.net/th/id/OIP.o7t1ryIgFPm-BkaCvH0SNwHaFB?pid=Api&P=0&h=180", description: "Soto ayam bening dengan bumbu rempah." },
+            { id: 28, name: "Es Teh Tarik", price: 12000, category: "Minuman", image: "https://tse1.mm.bing.net/th/id/OIP.fOjdmQgjaNhfml7NLcGEmwHaE8?pid=Api&P=0&h=180", description: "Teh tarik dengan susu kental manis." },
+            { id: 29, name: "Pisang Goreng", price: 12000, category: "Cemilan", image: "https://tse4.mm.bing.net/th/id/OIP.KNmSco81xPUDGQE_JlnfQQHaE8?pid=Api&P=0&h=180", description: "Pisang goreng dengan tepung berempah." },
+            { id: 30, name: "Tahu Tempe", price: 16000, category: "Makan Siang", image: "https://tse4.mm.bing.net/th/id/OIP.SyRv56kiKsmCrZ9mnYCTrAHaE-?pid=Api&P=0&h=180", description: "Tahu dan tempe goreng dengan sambal." },
+            { id: 31, name: "Beef Steak", price: 75000, category: "Makan Malam", image: "https://tse3.mm.bing.net/th/id/OIP.d36YPSW_ACL1MoEc8qufhgHaE7?pid=Api&P=0&h=180", description: "Daging sapi steak dengan saus demiglace." },
+            { id: 32, name: "Es Campur", price: 15000, category: "Minuman", image: "https://tse1.mm.bing.net/th/id/OIP.TSwk0NOR0GT6364H3EXIDAHaE8?pid=Api&P=0&h=180", description: "Es campur dengan berbagai topping." },
+            { id: 33, name: "Roti Bakar Pisang", price: 18000, category: "Sarapan", image: "https://tse2.mm.bing.net/th/id/OIP.IQ3KxTPFR7P0eTGMojMVKgHaFP?pid=Api&P=0&h=180", description: "Roti tawar panggang dengan pisang dan coklat." },
+            { id: 34, name: "Mie Rebus", price: 26000, category: "Makan Siang", image: "https://tse2.mm.bing.net/th/id/OIP.ND_S4J6G1OtLWQCkHedNiwHaEo?pid=Api&P=0&h=180", description: "Mie kuning rebus dengan bumbu khas." },
+            { id: 35, name: "Sate Kambing", price: 45000, category: "Makan Malam", image: "https://tse3.mm.bing.net/th/id/OIP.zLwQc_-EOVR0vRBD9ybwxQHaEK?pid=Api&P=0&h=180", description: "Sate kambing dengan bumbu khas Madura." },
+            { id: 36, name: "Es Jeruk Nipis", price: 10000, category: "Minuman", image: "https://tse3.mm.bing.net/th/id/OIP.zLwQc_-EOVR0vRBD9ybwxQHaEK?pid=Api&P=0&h=180", description: "Jeruk nipis segar dengan air gula." },
+            { id: 37, name: "Kue Cubit", price: 8000, category: "Cemilan", image: "https://tse3.mm.bing.net/th/id/OIP.810PHvHKc6J_pdRNoiI3EQHaE8?pid=Api&P=0&h=180", description: "Kue cubit manis dengan taburan keju." },
+            { id: 38, name: "Sayur Asem", price: 22000, category: "Makan Siang", image: "https://tse1.mm.bing.net/th/id/OIP.IvO8R8VkRrD8Hp3hNH5KSQHaFC?pid=Api&P=0&h=180", description: "Sayur asem dengan ikan asin dan bumbu." },
+            { id: 39, name: "Pecel Lele", price: 38000, category: "Makan Malam", image: "https://tse1.mm.bing.net/th/id/OIP.Ib-moyewPqPYVH38sVz6VgHaE8?pid=Api&P=0&h=180", description: "Lele goreng dengan pecel khas Jawa Timur." },
+            { id: 40, name: "Es Doger", price: 15000, category: "Minuman", image: "https://tse3.mm.bing.net/th/id/OIP.QXVPWl_4no0QNLYwAPHYRwHaGz?pid=Api&P=0&h=180", description: "Es doger dengan santan dan bubuk kacang." }
+        ];
+
+        let filteredMenu = [...menuItems];
+        let currentCategory = "Semua";
+
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+
+            filteredMenu.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-card bg-white rounded-lg overflow-hidden shadow-md';
+                
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-gray-800 mb-1">${item.name}</h3>
+                        <p class="text-blue-600 font-bold mb-2">Rp ${item.price.toLocaleString()}</p>
+                        <p class="text-gray-600 text-sm mb-3">${item.description}</p>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-200">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                `;
+                
+                menuGrid.appendChild(menuItem);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            
+          
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                filteredMenu = menuItems.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm) || 
+                    item.description.toLowerCase().includes(searchTerm)
+                );
+                renderMenu();
+            });
+
+            
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                
+                    categoryButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+
+                    currentCategory = btn.textContent.trim();
+                    if (currentCategory === 'Semua') {
+                        filteredMenu = [...menuItems];
+                    } else {
+                        filteredMenu = menuItems.filter(item => item.category === currentCategory);
+                    }
+                    renderMenu();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
